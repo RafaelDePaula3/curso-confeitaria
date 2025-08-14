@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viver de Doces - O Segredo dos Caramelizados</title>
+
+    <!-- OTIMIZAÇÃO: Pré-conexão com o servidor de fontes (se não for auto-hospedar) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- OTIMIZAÇÃO: Pré-carregamento da imagem principal (LCP). -->
+    <link rel="preload" fetchpriority="high" as="image" href="https://i.imgur.com/QaBp7pI.webp" type="image/webp">
+    
+    <!-- OTIMIZAÇÃO: Pré-carregamento do arquivo CSS completo de forma não bloqueante. -->
+    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles.css"></noscript>
+
+    <!-- OTIMIZAÇÃO EXTREMA: CSS Crítico e Fontes. -->
+    <style>
+        /* --- FONTES ESSENCIAIS --- */
+        @font-face {
+          font-family: 'Poppins';
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+          src: url(https://fonts.gstatic.com/s/poppins/v21/pxiEyp8kv8JHgFVrJJfecg.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Montserrat';
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+          src: url(https://fonts.gstatic.com/s/montserrat/v26/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Montserrat';
+          font-style: normal;
+          font-weight: 900;
+          font-display: swap;
+          src: url(https://fonts.gstatic.com/s/montserrat/v26/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        /* --- CSS CRÍTICO (Apenas para a primeira dobra) --- */
+        *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:currentColor}html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:'Poppins',sans-serif}body{margin:0;background-color:#FFF9F9;overflow-x:hidden}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;font-family:'Montserrat',sans-serif;font-weight:700}a{color:inherit;text-decoration:inherit}img,svg{display:block;max-width:100%;height:auto}.container{width:100%;margin-right:auto;margin-left:auto;padding-left:1.5rem;padding-right:1.5rem}@media (min-width:1024px){.container{max-width:1024px;padding-left:2rem;padding-right:2rem}}.relative{position:relative}.absolute{position:absolute}.top-1\/2{top:50%}.left-1\/2{left:50%}.-translate-x-1\/2{transform:translateX(-50%)}.-translate-y-1\/2{transform:translateY(-50%)}.-translate-x-\[45\%\]{transform:translateX(-45%)}.-translate-y-\[55\%\]{transform:translateY(-55%)}.w-full{width:100%}.w-8{width:2rem}.w-\[800px\]{width:800px}.w-\[750px\]{width:750px}.min-h-screen{min-height:100vh}.h-8{height:2rem}.h-auto{height:auto}.h-\[800px\]{height:800px}.h-\[750px\]{height:750px}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.items-center{align-items:center}.justify-center{justify-content:center}.p-4{padding:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.my-8{margin-top:2rem;margin-bottom:2rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.gap-3{gap:.75rem}.gap-8{gap:2rem}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-pink-accent\/30{border-color:rgba(229,115,157,.3)}.bg-pink-button{background-color:#F48FB1}.object-cover{object-fit:cover}.opacity-5{opacity:.05}.opacity-10{opacity:.1}.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.font-bold{font-weight:700}.text-white{color:#fff}.text-gray-600{color:#4b5563}.text-center{text-align:center}.leading-tight{line-height:1.25}.tracking-widest{letter-spacing:.1em}.z-10{z-index:10}.max-w-xl{max-width:36rem}.max-w-md{max-width:28rem}.max-w-\[280px\]{max-width:280px}.aspect-square{aspect-ratio:1/1}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.font-black{font-family:'Montserrat',sans-serif;font-weight:900}.text-pink-accent{color:#E5739D}.border-pink-accent{border-color:#E5739D}.text-main-dark{color:#4A2C2A}@media (min-width:768px){.md\:text-5xl{font-size:3rem;line-height:1}.md\:w-\[1000px\]{width:1000px}.md\:h-\[1000px\]{height:1000px}.md\:w-\[950px\]{width:950px}.md\:h-\[950px\]{height:950px}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:mx-0{margin-left:0;margin-right:0}.lg\:max-w-none{max-width:none}}
+    </style>
+</head>
+<body>
+
+    <!-- Seção Hero -->
+    <main class="relative min-h-screen w-full flex items-center justify-center p-4 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] md:w-[1000px] md:h-[1000px] border-2 border-pink-accent rounded-full opacity-10"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-[45%] -translate-y-[55%] w-[750px] h-[750px] md:w-[950px] md:h-[950px] border border-pink-accent rounded-full opacity-5"></div>
+        <div class="container mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-3 mb-6 border-2 border-pink-accent rounded-full px-4 py-2">
+                        <svg class="w-8 h-8 text-pink-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        <span class="text-pink-accent font-bold text-lg tracking-widest">MÉTODO CARAMELIZADO</span>
+                    </div>
+                    <div class="relative flex justify-center items-center my-8 lg:hidden">
+                        <div class="w-full max-w-[280px]">
+                            <picture>
+                                <source srcset="https://i.imgur.com/QaBp7pI.webp" type="image/webp">
+                                <source srcset="https://i.imgur.com/QaBp7pI.jpeg" type="image/jpeg">
+                                <img src="https://i.imgur.com/QaBp7pI.jpeg" alt="Maçãs do amor caramelizadas e decoradas" fetchpriority="high" onerror="this.onerror=null;this.src='https://placehold.co/280x280/fce4ec/e91e63?text=Doces+Perfeitos';" class="rounded-full object-cover w-full h-auto aspect-square shadow-2xl border-4 border-pink-accent/30" width="280" height="280">
+                            </picture>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-main-dark leading-tight mb-4">
+                        PARE DE PERDER DINHEIRO COM DOCES QUE <span class="text-pink-accent">DERRETEM!</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                        Descubra o Segredo dos Caramelizados que Duram até 60 DIAS sem Perder a Crocância.
+                    </p>
+                    <a href="#oferta" class="inline-block bg-pink-button text-white font-bold text-lg rounded-full py-4 px-10 button-glow">
+                        QUERO O SEGREDO AGORA <span class="ml-2">&#x2794;</span>
+                    </a>
+                </div>
+                <div class="relative hidden lg:flex justify-center items-center">
+                    <div class="w-full max-w-md lg:max-w-none">
+                        <picture>
+                            <source srcset="https://i.imgur.com/QaBp7pI.webp" type="image/webp">
+                            <source srcset="https://i.imgur.com/QaBp7pI.jpeg" type="image/jpeg">
+                            <img src="https://i.imgur.com/QaBp7pI.jpeg" alt="Maçãs do amor caramelizadas e decoradas com um aspecto profissional e delicioso" fetchpriority="high" onerror="this.onerror=null;this.src='https://placehold.co/500x500/fce4ec/e91e63?text=Doces+Perfeitos';" class="rounded-full object-cover w-full h-auto aspect-square shadow-2xl border-4 border-pink-accent/30" width="500" height="500">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Seção de Problemas -->
+    <section id="problemas" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-main-dark">Você ainda está sofrendo com esses problemas?</h2>
+            </div>
+            <div class="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700">Doces que <strong>derretem em poucas horas</strong> e chegam melados na entrega?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Vergonha de entregar</strong> produtos grudados na embalagem?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Prejuízo</strong> por ter que refazer doces no dia do evento?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Receita ultrapassada</strong> de açúcar, água e vinagre?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700">Clientes reclamando que os doces ficam <strong>pegajosos?</strong></p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Perda de vendas</strong> por não conseguir fazer estoque?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Concorrência te passando para trás</strong> com produtos que duram mais?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Desperdício de ingredientes</strong> tentando acertar o ponto da calda?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Trabalho dobrado</strong> refazendo doces que não ficaram bons?</p></div>
+                <div class="flex items-start"><div class="flex-shrink-0"><span class="flex items-center justify-center h-8 w-8 rounded-full bg-pink-100 text-pink-accent font-bold">×</span></div><p class="ml-4 text-md text-gray-700"><strong>Limitação de horários</strong> por ter que fazer tudo no dia da entrega?</p></div>
+            </div>
+            <div class="mt-16 text-center">
+                <a href="#oferta" class="inline-block bg-pink-button hover:bg-pink-button-dark text-white font-bold text-lg rounded-full py-4 px-10 transition-all duration-300 transform hover:scale-105 button-glow w-full sm:w-auto">
+                    QUERO RESOLVER ESSES PROBLEMAS!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção da Solução -->
+    <section id="solucao" class="bg-light-pink py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-first">
+                     <picture>
+                        <source srcset="https://i.imgur.com/Dpf0ZRE.webp" type="image/webp">
+                        <source srcset="https://i.imgur.com/Dpf0ZRE.png" type="image/png">
+                        <img src="https://i.imgur.com/Dpf0ZRE.png" alt="Confeiteira feliz e confiante em sua cozinha, cercada de doces perfeitos" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/550x550/f8bbd0/4a2c2a?text=Sucesso+Garantido';" class="rounded-lg shadow-2xl w-full h-auto" width="550" height="550">
+                    </picture>
+                </div>
+                <div class="text-center lg:text-left order-last">
+                    <h2 class="text-4xl md:text-5xl font-bold text-main-dark leading-tight">A <span class="text-pink-accent">Solução</span> que vai Revolucionar seu Negócio!</h2>
+                    <p class="mt-6 text-lg text-gray-700">
+                        Chega de sofrer com doces que derretem! Existe uma técnica revolucionária que permite fazer caramelizados que permanecem crocantes por até 60 dias, podem ficar expostos em mesas de festa sem derreter e nunca grudam na embalagem.
+                    </p>
+                    <h3 class="mt-10 text-2xl font-bold text-main-dark">Imagine poder:</h3>
+                    <ul class="mt-6 space-y-4 text-left">
+                        <li class="flex items-start"><div class="flex-shrink-0"><svg class="h-7 w-7 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><p class="ml-3 text-md text-gray-700">Fazer qualquer tipo de doce caramelizado com <strong>casquinha fininha e crocante.</strong></p></li>
+                        <li class="flex items-start"><div class="flex-shrink-0"><svg class="h-7 w-7 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><p class="ml-3 text-md text-gray-700"><strong>Armazenar toda sua produção</strong> por até 60 dias sem perder qualidade.</p></li>
+                        <li class="flex items-start"><div class="flex-shrink-0"><svg class="h-7 w-7 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><p class="ml-3 text-md text-gray-700">Ter clientes te elogiando por fazer doces que <strong>duram o evento inteiro.</strong></p></li>
+                        <li class="flex items-start"><div class="flex-shrink-0"><svg class="h-7 w-7 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><p class="ml-3 text-md text-gray-700"><strong>Cobrar até 2 vezes mais caro</strong> pelos seus caramelizados.</p></li>
+                        <li class="flex items-start"><div class="flex-shrink-0"><svg class="h-7 w-7 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div><p class="ml-3 text-md text-gray-700">Trabalhar com <strong>tranquilidade</strong> sabendo que seus doces não vão estragar.</p></li>
+                    </ul>
+                    <div class="mt-12">
+                        <a href="#oferta" class="inline-block bg-pink-button hover:bg-pink-button-dark text-white font-bold text-lg rounded-full py-4 px-10 transition-all duration-300 transform hover:scale-105 button-glow w-full sm:w-auto">
+                            QUERO ESSA SOLUÇÃO PARA MIM!
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Conteúdo do Curso -->
+    <section id="curso" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-main-dark">Conteúdo <span class="text-pink-accent">Completo</span> que Você Vai Dominar</h2>
+                <p class="mt-4 text-lg text-gray-600">Clique em cada módulo abaixo para revelar os segredos que preparamos para você.</p>
+            </div>
+            
+            <div class="mt-16 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 accordion-container">
+                
+                <!-- Card Módulo 1 -->
+                <div class="accordion-item bg-light-pink rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/CKtCQhN.jpeg" alt="Doces caramelizados variados" class="w-full h-56 object-cover" loading="lazy" width="584" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg></div>
+                            <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">Ebook</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Arsenal Secreto dos Caramelizados</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                             <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-pink-200/50">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> 15 receitas exclusivas.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> O segredo da proporção.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Custo para lucro de 300%.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Técnicas de sabores únicos.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Tabela de conversão.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Os 5 erros fatais.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Crie mais de 50 sabores.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Módulo 2 -->
+                <div class="accordion-item bg-light-pink rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/5j8DjJf.jpeg" alt="Calda de caramelo sendo preparada" class="w-full h-56 object-cover" loading="lazy" width="584" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17.25v2.25M10.5 13.5v-3M12 21h.008M12 3h.008M15 13.5v-3M14.25 17.25v2.25M3.75 15h16.5M3.75 9h16.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                            <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">Ebook</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">A Calda Milagrosa de 60 Dias</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-pink-200/50">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> O ingrediente que faz durar 2 meses.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> A temperatura exata.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Teste o ponto sem termômetro.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Truque para não cristalizar.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Resfriamento 10x mais crocante.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Armazenamento da calda.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Caramelo que não derrete no calor.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Módulo 3 -->
+                <div class="accordion-item bg-light-pink rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/85UmSmD.png" alt="Morangos do amor perfeitos" class="w-full h-56 object-cover" loading="lazy" width="584" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" /></svg></div>
+                            <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">Vídeo-Aula</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Morango do Amor Milionário</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-pink-200/50">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Passo a passo completo.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Ponto crocante por 45 dias.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Técnica de banho profissional.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Como escolher os morangos.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Apresentação que valoriza.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Precificação para lucro de 250%.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Embalagem e conservação.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Estratégias de vendas.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Módulo 4 -->
+                <div class="accordion-item bg-light-pink rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/jr9RWox.jpeg" alt="Maçãs do amor vermelhas e brilhantes" class="w-full h-56 object-cover" loading="lazy" width="584" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" /></svg></div>
+                            <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">Vídeo-Aula</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Maçã do Amor Irresistível</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-pink-200/50">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> A variedade de maçã ideal.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Técnica de adesão perfeita.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Como evitar que o caramelo escorra.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Truque para maçã doce e crocante.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Receitas de caramelo colorido.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Precificação para margem de 300%.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Estratégias de exposição.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Conservação por até 30 dias.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Módulo 5 (Ocupando a linha toda) -->
+                <div class="accordion-item bg-light-pink rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden md:col-span-2">
+                    <img src="https://i.imgur.com/S9f8YXa.jpeg" alt="Balas baianas com coco" class="w-full h-56 object-cover" loading="lazy" width="1200" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><svg class="w-6 h-6 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" /></svg></div>
+                            <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">Vídeo-Aula</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Bala Baiana Viciante</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-pink-200/50">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> A receita original viciante.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Textura: macia e crocante.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Segredos de sabores únicos.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Modelagem que vende mais.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Como produzir 500 balas em 2h.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Precificação para produto premium.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Embalagem para vendas online.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Marketing para produto artesanal.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-16 text-center">
+                <a href="#oferta" class="inline-block bg-pink-button hover:bg-pink-button-dark text-white font-bold text-lg rounded-full py-4 px-10 transition-all duration-300 transform hover:scale-105 button-glow w-full sm:w-auto">
+                    SIM, QUERO DOMINAR ESSAS TÉCNICAS!
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Bônus -->
+    <section id="bonus" class="bg-light-pink py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-main-dark">Bônus <span class="text-pink-accent">Exclusivos</span></h2>
+                <p class="mt-4 text-lg text-gray-600">Ao garantir sua vaga hoje, você também leva de presente (Valor: <span class="font-bold">R$ 597</span>)</p>
+            </div>
+
+            <div class="mt-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 accordion-container">
+                
+                <!-- Card Bônus 1 -->
+                <div class="accordion-item bg-white rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/YPrzZdz.jpeg" alt="Recheios cremosos e coloridos" class="w-full h-56 object-cover" loading="lazy" width="389" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                             <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">BÔNUS 1</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Ebook 20+ Recheios Expressos</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                             <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-gray-200">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> 25 receitas sem fogo.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Recheios que não vazam.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Sabores exóticos.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Fórmulas diet e fit.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Duração de 15 dias.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Bônus 2 -->
+                <div class="accordion-item bg-white rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/XmfNeOi.jpeg" alt="Mulher cozinhando em uma cozinha profissional" class="w-full h-56 object-cover" loading="lazy" width="389" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                             <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">BÔNUS 2</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Vídeo-Aula 20 Sabores na Prática</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-gray-200">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Preparo ao vivo dos 20 recheios.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Técnicas de consistência.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Segredos de combinação.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Armazenamento correto.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Resolução de problemas.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Bônus 3 -->
+                <div class="accordion-item bg-white rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl overflow-hidden">
+                    <img src="https://i.imgur.com/sBlD0LI.jpeg" alt="Doce de morango em um pote de vidro" class="w-full h-56 object-cover" loading="lazy" width="389" height="224">
+                    <button class="accordion-header w-full text-left p-6 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                             <div>
+                                <span class="text-xs font-semibold text-pink-accent uppercase tracking-wider">BÔNUS 3</span>
+                                <h3 class="text-lg font-bold text-main-dark mt-1">Vídeo-Aula Morango no Pote Viral</h3>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6">
+                            <ul class="space-y-2 text-gray-700 text-sm pt-4 border-t border-gray-200">
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Montagem que viraliza.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Técnicas de camadas.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> O segredo do creme perfeito.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Como fotografar para engajar.</li>
+                                 <li class="flex items-start"><span class="text-pink-accent mr-3 mt-1">&#10003;</span> Scripts de vendas prontos.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+                 <div class="mt-16 text-center">
+                <a href="#oferta" class="inline-block bg-pink-button hover:bg-pink-button-dark text-white font-bold text-lg rounded-full py-4 px-10 transition-all duration-300 transform hover:scale-105 button-glow w-full sm:w-auto">
+                    QUERO TODOS OS BÔNUS AGORA!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Prova Social -->
+    <section id="depoimentos" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-main-dark">O que nossas <span class="text-pink-accent">alunas</span> estão falando:</h2>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"Meus doces agora duram o evento inteiro! Já consegui aumentar meu faturamento em 150% só com essa técnica. Incrível!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Maria Silva</p><p class="text-sm text-gray-500">Confeiteira há 5 anos</p></div>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"Nunca mais passei vergonha com doces derretidos. Meus clientes ficam impressionados com a qualidade. Recomendo muito!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Ana Santos</p><p class="text-sm text-gray-500">Empreendedora</p></div>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"Agora consigo fazer estoque e trabalhar com mais tranquilidade. O curso pagou por si só na primeira semana!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Carla Oliveira</p><p class="text-sm text-gray-500">Doceira</p></div>
+                </div>
+                 <!-- Depoimento 4 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"A técnica é tão simples que não acredito como não conhecia antes. Meus doces viraram sensação na cidade!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Fernanda Costa</p><p class="text-sm text-gray-500">Confeiteira</p></div>
+                </div>
+                <!-- Depoimento 5 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"Consegui dobrar meus preços e os clientes continuam comprando. A qualidade fala por si só!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Juliana Martins</p><p class="text-sm text-gray-500">Empreendedora</p></div>
+                </div>
+                <!-- Depoimento 6 -->
+                <div class="bg-light-pink p-8 rounded-lg shadow-lg flex flex-col">
+                    <div class="flex text-yellow-400 mb-4"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div>
+                    <p class="text-gray-700 italic mb-6 flex-grow">"O morango no pote virou febre na minha cidade. Faço 100 por dia e não dou conta da demanda!"</p>
+                    <div class="mt-auto"><p class="font-bold text-main-dark">Patricia Rocha</p><p class="text-sm text-gray-500">Confeiteira</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Oferta -->
+    <section id="oferta" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-black text-main-dark">Recapitulando tudo o que você vai <span class="text-pink-accent">receber</span>:</h2>
+                </div>
+                <div class="bg-light-pink rounded-2xl shadow-2xl p-8 lg:p-12 border-2 border-pink-accent/20">
+                    <div class="max-w-2xl mx-auto">
+                        <div>
+                            <h3 class="text-2xl font-bold text-main-dark mb-4">CONTEÚDO PRINCIPAL:</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Ebook: Arsenal Secreto dos Caramelizados <span class="font-semibold">(R$ 97)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Ebook: A Calda Milagrosa de 60 Dias <span class="font-semibold">(R$ 67)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Vídeo: Morango do Amor Milionário <span class="font-semibold">(R$ 87)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Vídeo: Maçã do Amor Irresistível <span class="font-semibold">(R$ 87)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Vídeo: Bala Baiana Viciante <span class="font-semibold">(R$ 87)</span></span></li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-bold text-main-dark mb-4">MAIS TODOS OS BÔNUS:</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Ebook 20+ Recheios Expressos <span class="font-semibold">(R$ 67)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Vídeo 20 Sabores na Prática <span class="font-semibold">(R$ 97)</span></span></li>
+                                <li class="flex items-center"><span class="text-2xl mr-3 text-green-500">✔</span> <span>Vídeo Morango no Pote Viral <span class="font-semibold">(R$ 87)</span></span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center mt-12">
+                        <p class="text-lg text-gray-600">VALOR TOTAL DE TUDO ISSO:</p>
+                        <p class="text-5xl font-bold text-gray-400 line-through my-2">R$ 676,00</p>
+                        <p class="text-lg text-main-dark font-semibold">POR APENAS:</p>
+                        <p class="text-7xl font-black text-pink-accent my-4">R$ 37,90</p>
+                        <a href="https://pay.kirvano.com/4a27b1dd-51f7-4df6-9619-dcc289a18a24" class="inline-block w-full max-w-md bg-green-500 hover:bg-green-600 text-white font-bold text-2xl rounded-lg py-5 px-10 transition-all duration-300 transform hover:scale-105 shadow-2xl animate-pulse">
+                            QUERO GARANTIR MINHA VAGA AGORA!
+                        </a>
+                        <p class="mt-6 text-sm text-gray-500">
+                            <strong>POR QUE ESTÁ TÃO BARATO?</strong> Apenas para as primeiras 50 pessoas - Depois volta ao preço normal de R$ 297.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Garantia -->
+    <section id="garantia" class="bg-light-pink py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                    <svg class="w-40 h-40 text-pink-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" />
+                    </svg>
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-main-dark">Garantia Incondicional de 7 Dias</h2>
+                    <p class="mt-4 text-lg text-gray-700">Se por qualquer motivo você não ficar satisfeita com o curso, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracias! Você tem uma semana completa para testar tudo e decidir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Perguntas Frequentes -->
+    <section id="faq" class="bg-white py-20 lg:py-24">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-main-dark">Perguntas <span class="text-pink-accent">Frequentes</span>:</h2>
+            </div>
+            
+            <div class="mt-16 max-w-3xl mx-auto space-y-4 accordion-container">
+                
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">É difícil aprender essa técnica?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Não! O método foi desenvolvido para ser super simples e direto ao ponto. Qualquer pessoa consegue aplicar, mesmo sem experiência prévia em confeitaria.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">Preciso de equipamentos especiais?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Não precisa! Você vai usar apenas utensílios que já tem na sua cozinha. Nada de gastos extras com equipamentos caros ou ingredientes difíceis de encontrar.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">Funciona com qualquer tipo de doce?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Sim! A técnica funciona com brigadeiros, beijinhos, cajuzinhos, frutas e qualquer doce que você queira caramelizar. É universal.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">Por quanto tempo tenho acesso?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">O acesso é vitalício! Você pode assistir quantas vezes quiser, quando quiser, pelo resto da vida.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">E se eu não conseguir aplicar as técnicas?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Você tem nossa garantia de 7 dias e suporte direto no grupo VIP. Vamos te ajudar até conseguir dominar completamente.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">Quanto tempo leva para ver resultados?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">A maioria das nossas alunas consegue aplicar as técnicas no mesmo dia e ver resultados imediatos na qualidade e durabilidade dos doces.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">O curso serve para quem está começando?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Perfeitamente! As aulas são didáticas e começam do básico, mas também têm conteúdo avançado para quem já tem experiência.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-gray-200 rounded-lg">
+                    <button class="accordion-header w-full text-left p-5 flex justify-between items-center hover:bg-light-pink transition-colors">
+                        <h3 class="text-lg font-semibold text-main-dark">Posso usar as técnicas para vender?</h3>
+                        <svg class="w-6 h-6 text-pink-accent transform transition-transform duration-300 flex-shrink-0 chevron-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="p-5 pt-0 text-gray-600">Claro! Esse é exatamente o objetivo. Você vai aprender não só a fazer, mas também como precificar e vender com lucro alto.</p>
+                    </div>
+                </div>
+
+            </div>
+                 <div class="mt-16 text-center">
+                <a href="#oferta" class="inline-block bg-pink-button hover:bg-pink-button-dark text-white font-bold text-lg rounded-full py-4 px-10 transition-all duration-300 transform hover:scale-105 button-glow w-full sm:w-auto">
+                    AINDA TEM DÚVIDAS? CLIQUE AQUI!
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- O Javascript foi movido para o final do body para não bloquear a renderização -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- LÓGICA DO ACCORDION ---
+            const accordionContainers = document.querySelectorAll('.accordion-container');
+            accordionContainers.forEach(container => {
+                container.addEventListener('click', function (e) {
+                    const header = e.target.closest('.accordion-header');
+                    if (!header) return;
+
+                    const item = header.closest('.accordion-item');
+                    const content = item.querySelector('.accordion-content');
+                    const icon = header.querySelector('.chevron-icon');
+                    const isOpening = !content.style.maxHeight;
+
+                    // Fecha todos os outros itens no mesmo container
+                    container.querySelectorAll('.accordion-item').forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                            otherItem.querySelector('.chevron-icon').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Abre ou fecha o item clicado
+                    if (isOpening) {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.add('rotate-180');
+                    } else {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                    }
+                });
+            });
+
+            // --- LÓGICA PARA ADICIONAR PARÂMETROS DE URL AOS LINKS DE PAGAMENTO ---
+            const urlParams = window.location.search;
+            if (urlParams) {
+                document.querySelectorAll('a[href*="pay.kirvano.com"]').forEach(link => {
+                    const originalHref = link.href;
+                    link.href = originalHref + (originalHref.includes('?') ? '&' : '?') + urlParams.substring(1);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

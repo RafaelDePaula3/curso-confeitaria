@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Especial – Adicione ao seu Pedido!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Aplicando fontes e cores personalizadas */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9F9; /* Fundo creme bem claro */
+            color: #4A2C2A; /* Marrom escuro para texto principal */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .font-black {
+             font-family: 'Montserrat', sans-serif;
+             font-weight: 900;
+        }
+        /* Paleta de cores rosa */
+        .text-pink-accent { color: #E5739D; }
+        .bg-pink-button { background-color: #F48FB1; }
+        .hover\:bg-pink-button-dark:hover { background-color: #E5739D; }
+        .border-pink-accent { border-color: #E5739D; }
+        .bg-light-pink { background-color: #FEF6F8; }
+        
+        .recipe-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(229, 115, 157, 0.15);
+        }
+        .cta-button {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(229, 115, 157, 0.4);
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(229, 115, 157, 0.5);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .blinking-arrow {
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Estilos para esconder/mostrar conteúdo */
+        #recipe-grid .recipe-card {
+            display: none;
+        }
+
+        /* Mostra os 10 primeiros por padrão */
+        #recipe-grid .recipe-card:nth-child(-n+10) {
+            display: block;
+        }
+
+        /* Quando a classe .expanded é adicionada, mostra todos */
+        #recipe-grid.expanded .recipe-card {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-main-dark">
+
+    <!-- Modal de Acesso Bloqueado -->
+    <div id="accessModal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50 hidden opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center border border-pink-accent/50">
+            <h3 class="text-2xl font-bold text-pink-accent mb-4">Acesso Exclusivo!</h3>
+            <p class="text-gray-700 mb-6">Para liberar o acesso a esta e a todas as outras apostilas, complete seu pedido agora com a nossa oferta especial.</p>
+            <button onclick="redirectToCheckout()" class="cta-button w-full bg-pink-button hover:bg-pink-button-dark text-white font-bold py-4 px-6 rounded-lg text-lg shadow-lg">
+                SIM, QUERO COMPLETAR MEU PEDIDO!
+            </button>
+            <button onclick="closeModal()" class="mt-4 text-gray-500 hover:text-main-dark transition-colors">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Seção de Upsell -->
+        <section class="text-center my-8">
+            <h1 class="text-4xl md:text-5xl font-black text-pink-accent mb-8">ESPERE! Sua compra não está completa...</h1>
+            
+            <!-- NOVA COPY OTIMIZADA -->
+            <div class="max-w-3xl mx-auto text-center space-y-6 text-gray-700 mb-10">
+                <!-- Caixa de Oferta -->
+                <div class="bg-light-pink border-2 border-dashed border-pink-accent rounded-2xl p-6 shadow-lg">
+                    <p class="text-xl font-semibold">🚨 OFERTA EXCLUSIVA para quem acabou de comprar os Doces Caramelizados!</p>
+                    <h2 class="text-3xl font-black text-main-dark mt-4">PACOTE COMPLETO DE CONFEITARIA</h2>
+                    <p class="text-lg mt-2">75 conteúdos que custam <span class="line-through">R$ 497</span></p>
+                    <p class="text-2xl font-bold mt-2">Por apenas <span class="text-5xl font-black text-pink-accent">R$ 57</span></p>
+                    <p class="text-md font-semibold text-main-dark">(menos de R$ 1 cada!)</p>
+                    <p class="mt-4 font-semibold text-lg">⚡ Esta é sua <span class="underline">ÚNICA</span> chance de pegar tudo isso por esse preço</p>
+                </div>
+
+                <!-- Lista de Benefícios -->
+                <div class="text-left space-y-4 mt-8 px-4">
+                    <div class="flex items-start">
+                        <span class="text-2xl mr-3">✅</span>
+                        <p class="text-lg"><strong class="text-main-dark">Massas perfeitas</strong> que nunca afundam</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl mr-3">✅</span>
+                        <p class="text-lg"><strong class="text-main-dark">Decoração profissional</strong> (bolos de casamento, macarons, chocolate)</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl mr-3">✅</span>
+                        <p class="text-lg"><strong class="text-main-dark">Doces premium</strong> que geram mais lucro</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-2xl mr-3">✅</span>
+                        <p class="text-lg"><strong class="text-main-dark">Marketing + precificação</strong> que multiplica vendas</p>
+                    </div>
+                </div>
+
+                <!-- Proposta de Valor Final -->
+                <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded-r-lg mt-8">
+                    <p class="text-xl font-bold">💰 Você recupera esse dinheiro vendendo apenas 1 bolo</p>
+                </div>
+            </div>
+            <!-- FIM DA NOVA COPY -->
+
+            <div class="flex flex-col items-center">
+                <button onclick="redirectToCheckout()" class="cta-button bg-pink-button hover:bg-pink-button-dark text-white font-bold py-5 px-10 rounded-xl text-xl shadow-lg mb-2">
+                    QUERO ADICIONAR TUDO ISSO POR APENAS R$57
+                </button>
+                <p class="text-gray-500 text-sm">Esta é uma oferta única e exclusiva.</p>
+                <svg class="w-8 h-8 text-pink-accent mt-4 blinking-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                <p class="text-pink-accent font-semibold mt-1">Veja tudo o que você vai levar:</p>
+            </div>
+        </section>
+
+        <!-- Grid de Receitas -->
+        <main>
+            <div id="recipe-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                
+                <!-- Cards de Receitas -->
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS.png" alt="Primeiros Passos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Primeiros Passos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-11.jpg" alt="Marketing" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Marketing</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-13.jpg" alt="Precificação" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Precificação</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-14-1.jpg" alt="Conquistando Clientes" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Conquistando Clientes</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-16.jpg" alt="Venda Mais" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Venda Mais</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/M.jpg" alt="Massas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Massas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/M-1.jpg" alt="Recheios" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Recheios</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/M-2.jpg" alt="Coberturas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Coberturas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-18.jpg" alt="Caldas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Caldas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-19.jpg" alt="Caseirinhos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Caseirinhos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-21.jpg" alt="Bolos Decorados" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolos Decorados</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-9.jpg" alt="Bento Cakes" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bento Cakes</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-22.jpg" alt="Fatias Gourmet" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Fatias Gourmet</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-7.jpg" alt="Cupcakes" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Cupcakes</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-23.jpg" alt="Brownie" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Brownie</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-25.jpg" alt="Pudim" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pudim</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-6.jpg" alt="Donuts" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Donuts</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-27.jpg" alt="Brigadeiro Gourmet" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Brigadeiro Gourmet</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-28.jpg" alt="Cones Trufados" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Cones Trufados</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-29.jpg" alt="Macarons" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Macarons</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-17.jpg" alt="Bicos de confeitar" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bicos de Confeitar</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-36.jpg" alt="Bolo de Rolo" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo de Rolo</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-37.jpg" alt="Palha Italiana" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Palha Italiana</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-38.jpg" alt="Tortas Doces" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Tortas Doces</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-39.jpg" alt="Alfajor" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Alfajor</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-40.jpg" alt="Pão de Mel" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pão de Mel</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-41.jpg" alt="Pipoca Gourmet" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pipoca Gourmet</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-42.jpg" alt="Cookies" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Cookies</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-43.jpg" alt="Bolo de Casamento" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo de Casamento</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-44.jpg" alt="Bolos de Aniversário" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolos de Aniversário</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-45.jpg" alt="Bolos sem Fermento" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolos sem Fermento</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-2.jpg" alt="Chantininho" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Chantininho</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-47.jpg" alt="Recheios sem Fogo" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Recheios sem Fogo</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-48.jpg" alt="Barras Recheadas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Barras Recheadas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-49-1.jpg" alt="Ovos de Colher" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Ovos de Colher</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-50.jpg" alt="Cheesecake" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Cheesecake</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-51.jpg" alt="Doces Finos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Doces Finos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-52-1.jpg" alt="Bem Casado" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bem Casado</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-53.jpg" alt="Trufas Caseiras" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Trufas Caseiras</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-54.jpg" alt="Trufas Insufladas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Trufas Insufladas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-55-1.jpg" alt="Geladinho Gourmet" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Geladinho Gourmet</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-56-1.jpg" alt="Doces Fit" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Doces Fit</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-57.jpg" alt="Iogurte Caseiro" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Iogurte Caseiro</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-58.jpg" alt="Pães Caseiros" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pães Caseiros</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-60.jpg" alt="Geleias Caseiras" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Geleias Caseiras</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-61.jpg" alt="Salgados Lucrativos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Salgados Lucrativos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-74.jpg" alt="Bolo no Pote" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo no Pote</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/plantas-medicinais-1.jpg" alt="Remédios Caseiros" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Remédios Caseiros</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/plantas-medicinais.jpg" alt="Plantas Medicinais" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Plantas Medicinais</h3></div>
+                </div>
+                 <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/Screenshot_3.png" alt="Sequilho Gourmet" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Sequilho Gourmet</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M.jpg" alt="Doces de Travessa" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Doces de Travessa</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-1.jpg" alt="Pudim no Pote" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pudim no Pote</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-2.jpg" alt="Biscoitos Saudáveis" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Biscoitos Saudáveis</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-3.jpg" alt="Glaçagem" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Glaçagem</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-4.jpg" alt="Cuca" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Cuca</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-5.jpg" alt="Pudim 2.0" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pudim 2.0</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-6.jpg" alt="Bolo do Zero" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo do Zero</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-7.jpg" alt="Bolos de Liquidificador" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolos de Liquidificador</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/06/M-8.jpg" alt="Tortas de Liquidificador" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Tortas de Liquidificador</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-30.jpg" alt="Copo da Felicidade" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Copo da Felicidade</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-31.jpg" alt="Sobremesas Fáceis" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Sobremesas Fáceis</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-32.jpg" alt="Panetones" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Panetones</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-33-1.jpg" alt="Quindim" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Quindim</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-34.jpg" alt="Bolo Vulcão" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo Vulcão</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-35.jpg" alt="Bolo Gelado" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Bolo Gelado</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-62.jpg" alt="Curso Bolos Caseiros" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Curso Bolos Caseiros</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-63.jpg" alt="Curso Rocambole" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Curso Rocambole</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-65.jpg" alt="Grupo de Alunos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Grupo de Alunos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/03/bento-cake-26.jpg" alt="Planilha" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Planilha</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-68.jpg" alt="Pack Canva" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pack Canva</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-69.jpg" alt="Topos de Bolos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Topos de Bolos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-2.png" alt="500 Receitas" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">500 Receitas</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-72.jpg" alt="Recheios para Bolos" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Recheios para Bolos</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-71.jpg" alt="Chocolate" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Chocolate</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-4.png" alt="Pipoca Gourmet Salgada" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Pipoca Gourmet Salgada</h3></div>
+                </div>
+                <div onclick="openModal()" class="recipe-card bg-white rounded-lg overflow-hidden block group border border-pink-100 shadow-md">
+                    <img src="https://receitasdesucesso.com/wp-content/uploads/2024/05/CALDAS-PERFEITAS-3.png" alt="Super Fatia" class="w-full h-auto object-cover">
+                    <div class="p-4"><h3 class="text-base font-semibold text-center text-main-dark group-hover:text-pink-accent">Super Fatia</h3></div>
+                </div>
+            </div>
+            
+            <!-- Botão Ver Mais/Ver Menos -->
+            <div class="text-center mt-8">
+                <button id="toggle-recipes-btn" class="bg-white hover:bg-light-pink text-pink-accent font-bold py-3 px-8 rounded-full border-2 border-pink-accent transition-all duration-300 transform hover:scale-105">
+                    VER TODO O CONTEÚDO
+                </button>
+            </div>
+        </main>
+
+        <!-- CTA Final -->
+        <section class="text-center mt-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-main-dark mb-4">Não perca esta chance única!</h2>
+            <button onclick="redirectToCheckout()" class="cta-button bg-pink-button hover:bg-pink-button-dark text-white font-bold py-5 px-10 rounded-xl text-xl shadow-lg">
+                SIM, EU QUERO O PACOTE COMPLETO!
+            </button>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="text-center mt-12 py-4 border-t border-gray-200">
+            <p class="text-gray-500">Contato suporte Receitas de Sucesso</p>
+            <p class="text-pink-accent font-semibold">WhatsApp: 41 9929-6570</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÃO ---
+        const checkoutUrl = 'https://pay.hotmart.com/SEU_LINK_DE_CHECKOUT_AQUI';
+
+        // --- LÓGICA DO MODAL ---
+        const modal = document.getElementById('accessModal');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function redirectToCheckout() {
+            window.location.href = checkoutUrl;
+        }
+
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // --- LÓGICA DO BOTÃO "VER MAIS" ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const recipeGrid = document.getElementById('recipe-grid');
+            const toggleBtn = document.getElementById('toggle-recipes-btn');
+
+            toggleBtn.addEventListener('click', function() {
+                recipeGrid.classList.toggle('expanded');
+                
+                if (recipeGrid.classList.contains('expanded')) {
+                    toggleBtn.textContent = 'VER MENOS';
+                } else {
+                    toggleBtn.textContent = 'VER TODO O CONTEÚDO';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
